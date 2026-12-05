@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="قرعه‌کشی دیجی‌پی؛ هر عدد فقط یک‌بار در هر دور انتخاب می‌شود."
+    />
+    <title>قرعه‌کشی دیجی‌پی</title>
+    <link rel="icon" href="/digipay-logo.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="glow glow-a" aria-hidden="true"></div>
+    <div class="glow glow-b" aria-hidden="true"></div>
+
+    <main class="app">
+      <header class="hero">
+        <img
+          class="brand-logo"
+          src="/digipay-logo.png"
+          width="72"
+          height="72"
+          alt="دیجی‌پی"
+        />
+        <h1>قرعه‌کشی دیجی‌پی</h1>
+        <p class="lede">
+          بازه را مشخص کنید، سپس عدد بکشید. هر عدد در همین دور فقط یک‌بار می‌آید.
+        </p>
+      </header>
+
+      <div class="play-grid">
+        <section class="card range-card" aria-labelledby="range-heading">
+          <div class="card-head">
+            <h2 id="range-heading">بازه اعداد</h2>
+            <p id="lock-hint" class="lock-hint" hidden>بازه تا شروع دوباره قفل است</p>
+          </div>
+
+          <div class="fields">
+            <label class="field" for="min-input">
+              <span>حداقل</span>
+              <input
+                id="min-input"
+                name="min"
+                type="number"
+                inputmode="numeric"
+                step="1"
+                value="1"
+                required
+                autocomplete="off"
+                aria-describedby="range-error range-meta"
+              />
+            </label>
+            <label class="field" for="max-input">
+              <span>حداکثر</span>
+              <input
+                id="max-input"
+                name="max"
+                type="number"
+                inputmode="numeric"
+                step="1"
+                value="400"
+                required
+                autocomplete="off"
+                aria-describedby="range-error range-meta"
+              />
+            </label>
+          </div>
+
+          <p id="range-error" class="error" role="alert" hidden></p>
+          <p id="range-meta" class="meta">بازه فعلی: ۱ تا ۴۰۰</p>
+        </section>
+
+        <section class="stage" aria-labelledby="draw-heading">
+          <h2 id="draw-heading" class="sr-only">نمایش عدد</h2>
+
+          <p id="complete-banner" class="complete-banner" hidden>
+            همه اعداد این بازه انتخاب شدند
+          </p>
+
+          <div class="ball-wrap">
+            <div id="ball" class="ball" aria-live="polite" aria-atomic="true">
+              <span id="ball-label" class="ball-label">آماده قرعه‌کشی</span>
+              <strong id="ball-number" class="ball-number">؟</strong>
+            </div>
+          </div>
+
+          <p id="remaining" class="remaining" aria-live="polite">
+            باقی‌مانده: ۴۰۰ عدد
+          </p>
+
+          <div class="actions">
+            <button id="draw-btn" class="btn-draw" type="button">
+              انتخاب عدد
+            </button>
+            <button id="restart-btn" class="btn-restart" type="button">
+              شروع دوباره
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <section class="card history-card" aria-labelledby="history-heading">
+        <div class="card-head">
+          <h2 id="history-heading">اعداد انتخاب‌شده</h2>
+          <p id="history-count" class="meta">۰ عدد</p>
+        </div>
+        <ol id="history-list" class="history-list"></ol>
+        <p id="history-empty" class="empty">هنوز عددی انتخاب نشده است.</p>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
